@@ -98,6 +98,7 @@ flutter:
     - assets/images/brain.png
     - assets/images/openai-avatar.png
     - assets/images/flutterlogo.png
+    - assets/gifs/test.gif
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

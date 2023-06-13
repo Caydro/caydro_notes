@@ -10,10 +10,12 @@ import 'package:notes/Models/note_model.dart';
 import 'package:notes/Views/Custom_Widgets_Page.dart';
 
 class DialogAlertCaydro extends StatefulWidget {
-  DialogAlertCaydro({super.key});
+  DialogAlertCaydro({super.key, required this.userID, required this.refreshUI});
 
   @override
   State<DialogAlertCaydro> createState() => _DialogAlertCaydroState();
+  String? userID;
+  Function? refreshUI;
 }
 
 TextEditingController myNoteController = TextEditingController();
@@ -37,15 +39,24 @@ class _DialogAlertCaydroState extends State<DialogAlertCaydro> {
       "note": myNoteController.text,
       'description': myCodedescController.text,
       'time': formatDate.toString(),
+      "id": widget.userID
     };
 
     alldat.add(allData);
+    widget.refreshUI!.call();
   }
 
   @override
   Widget build(BuildContext context) {
     double allWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
+      iconPadding: EdgeInsets.only(right: allWidth - 150, top: 30),
+      icon: IconButton(
+        icon: Icon(Icons.arrow_back_ios_new),
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      ),
       scrollable: true,
       alignment: Alignment.center,
       elevation: 5,

@@ -9,6 +9,7 @@ class CaydroWindowsManager {
       await windowManager
           .setTitleBarStyle(TitleBarStyle.normal); //Hiding the titlebar
       await windowManager.setBackgroundColor(CaydroColors().klightTitleBack);
+      await windowManager.setTitleBarStyle(TitleBarStyle.normal);
       await windowManager.setTitle(
           "Caydro Assistant"); //We don't have a titlebar, this title appears in Task Manager for example.
       await windowManager.show(); //Finally show app window.

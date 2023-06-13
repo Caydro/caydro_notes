@@ -8,9 +8,9 @@ TextStyle chooseFonts = TextStyle(
     fontWeight: FontWeight.bold,
     fontStyle: FontStyle.italic);
 TextStyle titleStyle = TextStyle(
-    fontSize: 27,
+    fontSize: 30,
     fontFamily: "titleStyle",
-    color: Color.fromARGB(255, 219, 216, 216),
+    color: Color.fromARGB(255, 255, 247, 247),
     fontWeight: FontWeight.bold,
     fontStyle: FontStyle.italic);
 TextStyle CaydroTextFieldStyle = TextStyle(
@@ -49,3 +49,15 @@ TextStyle customStyle = TextStyle(
     color: Colors.white,
     fontWeight: FontWeight.bold,
     fontStyle: FontStyle.italic);
+TextStyle CaydroSnackBarStyle = TextStyle(
+  fontFamily: "normalText",
+  fontSize: 20,
+  color: !themeHere ? Colors.white : CaydroColors().klightTitleBack,
+  fontWeight: FontWeight.w100,
+);
+TextStyle CaydroStyleTextFieldLast = TextStyle(
+  fontSize: 40,
+  fontFamily: "normalText",
+  color: CaydroColors().kDarkTitleBack,
+  fontWeight: FontWeight.bold,
+);

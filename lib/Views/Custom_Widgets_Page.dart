@@ -20,10 +20,10 @@ import 'package:notes/Consts/globalKeys.dart';
 import 'package:notes/Models/note_model.dart';
 import 'package:flutter_highlight/themes/monokai-sublime.dart';
 import 'package:highlight/languages/dart.dart';
+import 'package:notes/UserAuthentication/getUser.dart';
 import 'package:notes/Views/Names_choose.dart';
 import 'package:notes/Views/View_My_Code.dart';
 import 'package:notes/Views/alert_dialog.dart';
-import "package:firedart/firedart.dart";
 import 'package:lottie/lottie.dart';
 
 class PageCustomWidgets extends StatefulWidget {
@@ -34,167 +34,190 @@ class PageCustomWidgets extends StatefulWidget {
 }
 
 class _PageCustomWidgetsState extends State<PageCustomWidgets> {
-  var notaaa = Firestore.instance.collection(customWidgetsData);
+  @override
   bool checkForEdit = false;
 
   Map<dynamic, dynamic> testCode = {};
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: scaffoldKey,
-      appBar: AppBar(
-        systemOverlayStyle: SystemUiOverlayStyle.dark,
-        backgroundColor: CaydroColors().kDarkTitleBack,
-        title: Text(
-          'Custom Widgets Codes',
-          style: titleStyle,
-        ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: () {
-              showSearch(context: context, delegate: SearchCustomWidget());
-            },
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            flex: 1,
-            child: Row(children: [
-              Expanded(
-                flex: 3,
-                child: Container(
-                  child: StreamBuilder(
-                      stream: notaaa.stream,
-                      builder: (context, snapshot) {
-                        if (snapshot.hasData) {
-                          return ListView.builder(
-                              itemCount: snapshot.data!.length,
-                              itemBuilder: (context, cum) {
-                                var datta = snapshot.data![cum];
-                                return Column(
-                                  children: [
-                                    Card(
-                                      elevation: 5,
-                                      child: ListTile(
-                                        isThreeLine: true,
-                                        iconColor:
-                                            CaydroColors().kDarkTitleBack,
-                                        title: Container(
-                                            padding: EdgeInsets.all(20),
-                                            height: 100,
-                                            child: Card(
-                                                child: Text(
-                                              datta["note"],
-                                              textAlign: TextAlign.center,
-                                              style: codeTitle,
-                                            ))),
-                                        onTap: () {
-                                          FlutterClipboard.copy(
-                                              datta["description"]);
-
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(SnackBar(
-                                                  duration:
-                                                      Duration(seconds: 2),
-                                                  backgroundColor:
-                                                      CaydroColors()
-                                                          .kDarkTitleBack,
-                                                  content: Text("Copied 😆",
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: customStyle)));
-                                        },
-                                        subtitle: CodeTheme(
-                                            data: CodeThemeData(
-                                              styles: monokaiSublimeTheme,
-                                            ),
-                                            child: CodeField(
-                                              cursorColor:
-                                                  CaydroColors().kDarkTitleBack,
-                                              enabled: checkForEdit,
-                                              background: Colors.black26,
-                                              textSelectionTheme:
-                                                  TextSelectionThemeData(
-                                                      cursorColor:
-                                                          CaydroColors()
-                                                              .kDarkTitleBack,
-                                                      selectionColor:
-                                                          ColorEffect
-                                                              .defaultValue),
-                                              controller: CodeController(
-                                                language: dart,
-                                                text: "${datta["description"]}",
-                                              ),
-                                            )),
-                                        leading: IconButton(
-                                          icon: Icon(Icons.edit),
-                                          onPressed: () {
-                                            setState(() {
-                                              if (checkForEdit) {
-                                                checkForEdit = false;
-                                              } else {
-                                                checkForEdit = true;
-                                              }
-                                            });
-                                          },
-                                        ),
-                                        trailing: IconButton(
-                                          icon: Icon(Icons.delete),
-                                          onPressed: () {
-                                            deleteOne(datta.id);
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      datta["time"],
-                                      textAlign: TextAlign.right,
-                                    ),
-                                  ],
-                                );
-                              });
-                        } else {
-                          return Container(
-                            width: double.maxFinite,
-                            child: Center(
-                              child: Lottie.network(
-                                  frameRate: FrameRate.max,
-                                  fit: BoxFit.fill,
-                                  "https://assets5.lottiefiles.com/packages/lf20_4kmUDEKo63.json"),
-                            ),
-                          );
-                        }
-                      }),
+    return StreamBuilder(
+        stream: UserData().getId().asStream(),
+        builder: (context, snapshotID) {
+          var notaaa = Firestore.instance
+              .collection(customWidgetsData)
+              .where("id", isEqualTo: "${snapshotID.data}")
+              .get();
+          return Scaffold(
+            key: scaffoldKey,
+            appBar: AppBar(
+              systemOverlayStyle: SystemUiOverlayStyle.dark,
+              backgroundColor: CaydroColors().kDarkTitleBack,
+              title: Text(
+                'Custom Widgets Codes',
+                style: titleStyle,
+              ),
+              centerTitle: true,
+              actions: [
+                IconButton(
+                  icon: Icon(Icons.search),
+                  onPressed: () {
+                    showSearch(
+                        context: context, delegate: SearchCustomWidget());
+                  },
                 ),
-              ),
-              Expanded(
-                flex: 1,
-                child: WidgetNames(),
-              ),
-            ]),
-          ),
-        ],
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: CaydroColors().klightTitleBack,
-        isExtended: true,
-        tooltip: "Create a New Custom Widget",
-        onPressed: () {
-          showDialog(
-              context: context,
-              builder: (context) {
-                return DialogAlertCaydro();
-              });
-        },
-        label: Text('Add Custom Code', style: buttonTextStyle),
-      ),
-    );
+              ],
+            ),
+            body: Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Row(children: [
+                    Expanded(
+                      flex: 3,
+                      child: Container(
+                        child: StreamBuilder(
+                            stream: notaaa.asStream(),
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData) {
+                                return ListView.builder(
+                                    itemCount: snapshot.data!.length,
+                                    itemBuilder: (context, cum) {
+                                      var datta = snapshot.data![cum];
+                                      return Column(
+                                        children: [
+                                          Card(
+                                            elevation: 5,
+                                            child: ListTile(
+                                              isThreeLine: true,
+                                              iconColor:
+                                                  CaydroColors().kDarkTitleBack,
+                                              title: Container(
+                                                  padding: EdgeInsets.all(20),
+                                                  height: 100,
+                                                  child: Card(
+                                                      child: Text(
+                                                    datta["note"],
+                                                    textAlign: TextAlign.center,
+                                                    style: codeTitle,
+                                                  ))),
+                                              onTap: () {
+                                                FlutterClipboard.copy(
+                                                    datta["description"]);
+
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(SnackBar(
+                                                        duration: Duration(
+                                                            seconds: 2),
+                                                        backgroundColor:
+                                                            CaydroColors()
+                                                                .kDarkTitleBack,
+                                                        content: Text(
+                                                            "Copied 😆",
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            style:
+                                                                customStyle)));
+                                              },
+                                              subtitle: CodeTheme(
+                                                  data: CodeThemeData(
+                                                    styles: monokaiSublimeTheme,
+                                                  ),
+                                                  child: CodeField(
+                                                    cursorColor: CaydroColors()
+                                                        .kDarkTitleBack,
+                                                    enabled: checkForEdit,
+                                                    background: Colors.black26,
+                                                    textSelectionTheme:
+                                                        TextSelectionThemeData(
+                                                            cursorColor:
+                                                                CaydroColors()
+                                                                    .kDarkTitleBack,
+                                                            selectionColor:
+                                                                ColorEffect
+                                                                    .defaultValue),
+                                                    controller: CodeController(
+                                                      language: dart,
+                                                      text:
+                                                          "${datta["description"]}",
+                                                    ),
+                                                  )),
+                                              leading: IconButton(
+                                                icon: Icon(Icons.edit),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (checkForEdit) {
+                                                      checkForEdit = false;
+                                                    } else {
+                                                      checkForEdit = true;
+                                                    }
+                                                  });
+                                                },
+                                              ),
+                                              trailing: IconButton(
+                                                icon: Icon(Icons.delete),
+                                                onPressed: () {
+                                                  deleteOne(datta.id);
+                                                  setState(() {});
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                            datta["time"],
+                                            textAlign: TextAlign.right,
+                                          ),
+                                        ],
+                                      );
+                                    });
+                              } else {
+                                return Container(
+                                  width: double.maxFinite,
+                                  child: Center(
+                                    child: Lottie.network(
+                                        frameRate: FrameRate.max,
+                                        fit: BoxFit.fill,
+                                        "https://assets5.lottiefiles.com/packages/lf20_4kmUDEKo63.json"),
+                                  ),
+                                );
+                              }
+                            }),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: WidgetNames(
+                        keepRefreshUI: () {
+                          setState(() {});
+                        },
+                      ),
+                    ),
+                  ]),
+                ),
+              ],
+            ),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerFloat,
+            floatingActionButton: FloatingActionButton.extended(
+              backgroundColor: CaydroColors().klightTitleBack,
+              isExtended: true,
+              tooltip: "Create a New Custom Widget",
+              onPressed: () {
+                showDialog(
+                    context: context,
+                    builder: (context) {
+                      return DialogAlertCaydro(
+                        userID: snapshotID.data,
+                        refreshUI: () {
+                          setState(() {});
+                        },
+                      );
+                    });
+              },
+              label: Text('Add Custom Code', style: buttonTextStyle),
+            ),
+          );
+        });
   }
 }
 
@@ -323,6 +346,7 @@ class SearchCustomWidget extends SearchDelegate {
                 } else {
                   Text("No Data yet available");
                 }
+                return null;
                 // check LATER FOR SEARCH
               });
         });

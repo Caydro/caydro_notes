@@ -21,11 +21,6 @@ class CaydroTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       keyboardType: TextInputType.multiline,
-      validator: (value) {
-        if (value!.length <= 4) {
-          return "$value is too short, Can't be less that 5 characters";
-        }
-      },
       scrollPadding: EdgeInsets.all(100),
       textAlignVertical: TextAlignVertical.center,
       textAlign: TextAlign.start,
@@ -46,7 +41,7 @@ class CaydroTextField extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           labelStyle: CaydroTextFieldStyle,
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(
                 color: !themeHere
                     ? CaydroColors().kDarkTitleBack

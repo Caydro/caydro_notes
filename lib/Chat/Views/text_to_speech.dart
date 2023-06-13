@@ -179,7 +179,6 @@ class _ChatPageAIState extends State<ChatPageAI> {
   Future<void> LogicImportantMethods(BuildContext context) async {
     isListening = true;
     if (text.text.isNotEmpty) {
-      scrollMethod();
       if (text.text == "who are you" ||
           text.text == "who" ||
           text.text == "how did you created" ||
@@ -242,21 +241,18 @@ class _ChatPageAIState extends State<ChatPageAI> {
               type: ChatMessageType.bot));
         });
       }
-      if (tftkr = false) {
-        message.add(ChatMessage(text: text.text, type: ChatMessageType.user));
-        var msg = await ApiServices.sendMessage(text.text);
-        scrollMethod();
 
-        text.clear();
-        msg = msg;
-        setState(() {
-          message.add(ChatMessage(text: msg, type: ChatMessageType.bot));
-        });
-        scrollMethod();
-        isListening = false;
-      } else {
-        return null;
-      }
+      message.add(ChatMessage(text: text.text, type: ChatMessageType.user));
+      var msg = await ApiServices.sendMessage(text.text);
+      scrollMethod();
+
+      text.clear();
+      msg = msg;
+      setState(() {
+        message.add(ChatMessage(text: msg, type: ChatMessageType.bot));
+      });
+      scrollMethod();
+      isListening = false;
     } else {
       scrollMethod();
       AwesomeDialog(
