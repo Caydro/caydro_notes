@@ -8,7 +8,7 @@ class FirebaseActions {
       var dataCollection =
           singleTonFireBase.collection(rememberDefaultWidgetsData);
       dataCollection.add({
-        "title": "$title",
+        "title": title,
         "defaultWidget": defaultData,
         "id": id,
       });

@@ -5,18 +5,14 @@ import 'package:firedart/firestore/firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:notes/Chat/Consts/Styles.dart';
 import 'package:notes/Consts/Colors.dart';
 import 'package:notes/Consts/Names.dart';
 import 'package:notes/Consts/TextFont.dart';
 import 'package:notes/Custom_Mine/Custom_TextField.dart';
 import 'package:notes/Firebas_all_logic/firebase_desktop_data.dart';
-import 'package:notes/Models/Plugins_model.dart';
 import 'package:hover_animation/hover_animation.dart';
 import 'package:notes/UserAuthentication/getUser.dart';
-import 'package:notes/Views/Custom_Widgets_Page.dart';
 import 'package:notes/Views/Plugins_part_two.dart';
-import 'package:notes/trying_resposive/MediaQuery_condition_plugins.dart';
 import 'package:notes/url_controller/url_control.dart';
 
 class PluginsPage extends StatefulWidget {
@@ -28,7 +24,6 @@ class PluginsPage extends StatefulWidget {
 
 class _PluginsPageState extends State<PluginsPage> {
   @override
-  @override
   Widget build(BuildContext context) {
     double allWidth = MediaQuery.of(context).size.width;
     double allheight = MediaQuery.of(context).size.height;
@@ -39,7 +34,6 @@ class _PluginsPageState extends State<PluginsPage> {
     return StreamBuilder(
         stream: UserData().getId().asStream(),
         builder: (context, snapshotID) {
-          print(allWidth);
           var coll = lookData
               .collection("PluginFolder")
               .where("id", isEqualTo: "${snapshotID.data}")
@@ -79,8 +73,8 @@ class _PluginsPageState extends State<PluginsPage> {
                             child: GridView.builder(
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: allWidth < 1450 ? 3 : 6,
-                                      childAspectRatio: 1),
+                                crossAxisCount: (allWidth <= 1022) ? 2 : 5,
+                              ),
                               scrollDirection: Axis.vertical,
                               dragStartBehavior: DragStartBehavior.start,
                               shrinkWrap: true,
@@ -102,8 +96,9 @@ class _PluginsPageState extends State<PluginsPage> {
                                       title: HoverAnimation(
                                         curve: Curves.easeInCirc,
                                         duration: Duration(milliseconds: 158),
-                                        hoverBackgroundColor: Colors.black26,
-                                        size: Size(200, 200),
+                                        hoverBackgroundColor:
+                                            Colors.transparent,
+                                        size: Size(230, 150),
                                         onTap: () {
                                           showDialog(
                                             context: context,
@@ -220,7 +215,6 @@ class _PluginsPageState extends State<PluginsPage> {
                         onHover: (value) {
                           setState(() {
                             colorPlay = value;
-                            print(colorPlay);
                           });
                         },
                         style: ElevatedButton.styleFrom(
@@ -242,8 +236,8 @@ class _PluginsPageState extends State<PluginsPage> {
                             CaydroFireBase().addDataWithCollection(
                               "PluginFolder",
                               {
-                                "title": "${pluginsFolder.text.trim()}",
-                                "id": "${snapshotID.data.toString()}",
+                                "title": pluginsFolder.text.trim(),
+                                "id": snapshotID.data.toString(),
                               },
                             );
                           } else {

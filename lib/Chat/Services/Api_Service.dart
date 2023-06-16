@@ -11,7 +11,7 @@ class ApiServices {
     'Authorization': 'Bearer $apiKey',
   };
   static sendMessage(String message) async {
-    await Future.delayed(Duration(seconds: 4));
+    await Future.delayed(const Duration(seconds: 4));
     var response = await http.post(Uri.parse(baseUrl),
         headers: header,
         body: jsonEncode({

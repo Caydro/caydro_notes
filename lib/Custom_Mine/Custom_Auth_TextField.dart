@@ -35,7 +35,7 @@ class CustomAuthTextField extends StatelessWidget {
         return null;
       },
       obscureText: obtscure,
-      scrollPadding: EdgeInsets.all(100),
+      scrollPadding: const EdgeInsets.all(100),
       textAlignVertical: TextAlignVertical.center,
       textAlign: TextAlign.start,
       textDirection: TextDirection.ltr,

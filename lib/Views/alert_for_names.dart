@@ -38,24 +38,25 @@ class _CaydroWidgetNamesToRememberState
             child: AlertDialog(
               iconPadding: EdgeInsets.only(right: allWidth - 150),
               icon: IconButton(
-                icon: Icon(FontAwesomeIcons.backwardStep),
+                icon: const Icon(FontAwesomeIcons.backwardStep),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
-              title: TextLiquidFill(
-                text:
-                    " ADD Only Widget Names To Remember Later with default values",
-                waveColor: CaydroColors().kDarkTitleBack,
-                boxBackgroundColor:
-                    !themeHere ? Colors.grey.shade800 : Colors.white,
-                boxWidth: allWidth - 20,
-                textAlign: TextAlign.center,
-                textStyle: TextStyle(
-                  fontSize: 50.0,
-                  color: Colors.blue,
+              contentPadding: EdgeInsets.all(50),
+              title: Container(
+                child: AnimatedTextKit(
+                  repeatForever: true,
+                  animatedTexts: [
+                    ColorizeAnimatedText(
+                        " ADD Only Widget Names To Remember Later with default values",
+                        textAlign: TextAlign.center,
+                        speed: const Duration(seconds: 2),
+                        textStyle: const TextStyle(
+                            fontSize: 50, fontFamily: "mainFont"),
+                        colors: CaydroColors().colorizeColors)
+                  ],
                 ),
-                boxHeight: 200,
               ),
               content: Column(
                 children: [
@@ -66,21 +67,21 @@ class _CaydroWidgetNamesToRememberState
                         padding: 15,
                         controller: widgetName),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 50,
                   ),
                   CaydroTextField(
                       title: "Defualt Values for this Widget",
                       padding: 150,
                       controller: defaultValues),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   ),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        shape: StadiumBorder(),
+                        shape: const StadiumBorder(),
                         backgroundColor: CaydroColors().kDarkTitleBack,
-                        padding: EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                             horizontal: 140, vertical: 20)),
                     onPressed: () {
                       FirebaseActions().addData(
@@ -91,11 +92,11 @@ class _CaydroWidgetNamesToRememberState
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           backgroundColor: CaydroColors().kDarkTitleBack,
-                          content: Text(" Done😋"),
+                          content: const Text(" Done😋"),
                         ),
                       );
                     },
-                    child: Text("Save"),
+                    child: const Text("Save"),
                   ),
                 ],
               ),

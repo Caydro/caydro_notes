@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:notes/Chat/Consts/Styles.dart';
-import 'package:notes/Consts/Code_Style.dart';
 import 'package:notes/Consts/Colors.dart';
 import 'package:notes/Consts/TextFont.dart';
 import 'package:notes/Custom_Mine/Custom_TextField.dart';
@@ -9,7 +8,6 @@ import 'package:firedart/firedart.dart';
 import 'package:notes/Firebas_all_logic/firebase_desktop_data.dart';
 import 'package:notes/Models/Plugins_model.dart';
 import 'package:notes/UserAuthentication/getUser.dart';
-import 'package:notes/Views/Plugins.dart';
 
 class AddPluginPage extends StatefulWidget {
   AddPluginPage({
@@ -49,8 +47,8 @@ class _AddPluginPageState extends State<AddPluginPage> {
                     ),
                   ),
                   body: SingleChildScrollView(
-                    padding: EdgeInsets.all(20),
-                    child: Container(
+                    padding: const EdgeInsets.all(20),
+                    child: SizedBox(
                       width: allWidth,
                       child: Column(
                         children: [
@@ -58,31 +56,31 @@ class _AddPluginPageState extends State<AddPluginPage> {
                             "https://assets3.lottiefiles.com/packages/lf20_2glqweqs.json",
                             height: 400,
                           ),
-                          Container(
+                          SizedBox(
                             width: allWidth - 600,
                             child: CaydroTextField(
                                 title: "Plugin title",
                                 padding: 20,
                                 controller: pluginTitle),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 50,
                           ),
-                          Container(
+                          SizedBox(
                             width: allWidth - 400,
                             child: CaydroTextField(
                                 title: "Url Link",
                                 padding: 20,
                                 controller: pluginLink),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 50,
                           ),
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              shape: StadiumBorder(),
+                              shape: const StadiumBorder(),
                               backgroundColor: CaydroColors().kDarkTitleBack,
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                 horizontal: 70,
                               ),
                             ),
@@ -94,7 +92,7 @@ class _AddPluginPageState extends State<AddPluginPage> {
                                 PluginsModel(
                                   link: pluginLink.text,
                                   title: pluginTitle.text,
-                                  pluginFolder: "$data",
+                                  pluginFolder: data,
                                   userId: snapshot.data,
                                 ).toMap(),
                               );

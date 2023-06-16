@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:notes/Chat/Consts/Colors.dart';
 
-TextStyle textTitle = TextStyle(
+TextStyle textTitle = const TextStyle(
     fontSize: 28,
     fontStyle: FontStyle.italic,
     fontWeight: FontWeight.w700,

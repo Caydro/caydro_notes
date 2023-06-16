@@ -1,17 +1,13 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:firedart/firedart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_highlight/themes/dark.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:notes/Chat/Consts/Styles.dart';
 import 'package:notes/Consts/Colors.dart';
-import 'package:notes/Consts/Names.dart';
 import 'package:notes/Consts/TextFont.dart';
 import 'package:notes/UserAuthentication/getUser.dart';
 import 'package:notes/Views/Add_plugin_view.dart';
-import 'package:notes/Views/Custom_Widgets_Page.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PluginsTwo extends StatefulWidget {
@@ -19,6 +15,7 @@ class PluginsTwo extends StatefulWidget {
 
   @override
   String? titleData;
+  @override
   State<PluginsTwo> createState() => _PluginsTwoState();
 }
 
@@ -40,7 +37,7 @@ class _PluginsTwoState extends State<PluginsTwo> {
               .where("PluginFolder", isEqualTo: "${widget.titleData}")
               .where("id", isEqualTo: "${snapshotID.data}")
               .get();
-          return Container(
+          return SizedBox(
             width: double.maxFinite,
             height: double.maxFinite,
             child: AlertDialog(
@@ -48,7 +45,7 @@ class _PluginsTwoState extends State<PluginsTwo> {
               icon: IconButton(
                 alignment: Alignment.topLeft,
                 hoverColor: Colors.transparent,
-                icon: Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
@@ -66,17 +63,17 @@ class _PluginsTwoState extends State<PluginsTwo> {
                               child: AnimatedTextKit(
                                 repeatForever: true,
                                 animatedTexts: [
-                                  ColorizeAnimatedText('${widget.titleData!}',
+                                  ColorizeAnimatedText(widget.titleData!,
                                       textAlign: TextAlign.center,
-                                      speed: Duration(seconds: 2),
-                                      textStyle: TextStyle(
+                                      speed: const Duration(seconds: 2),
+                                      textStyle: const TextStyle(
                                           fontSize: 100,
                                           fontFamily: "mainFont"),
                                       colors: CaydroColors().colorizeColors)
                                 ],
                               ),
                             ),
-                            Divider(
+                            const Divider(
                               indent: 400,
                               endIndent: 400,
                             )
@@ -105,71 +102,74 @@ class _PluginsTwoState extends State<PluginsTwo> {
                   } else if (snapshot.data!.isEmpty) {
                     return Container(
                       child: Text(
-                        "No Plugins yet",
+                        "No Plugins Yet",
                         textAlign: TextAlign.center,
-                        style: textCustom,
+                        style: chooseFonts2,
                       ),
                     );
                   } else {
-                    return Container(
+                    return SizedBox(
                       height: allHeight,
                       width: allWidth,
                       child: GridView.builder(
-                          padding: EdgeInsets.all(50),
-                          itemCount: snapshot.data!.length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                  mainAxisExtent: 130, crossAxisCount: 3),
-                          itemBuilder: (context, index) {
-                            var datta = snapshot.data![index];
-                            var dattafilter = datta["title"];
+                              padding: const EdgeInsets.all(50),
+                              itemCount: snapshot.data!.length,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                      mainAxisExtent: 130, crossAxisCount: 3),
+                              itemBuilder: (context, index) {
+                                var datta = snapshot.data![index];
+                                var dattafilter = datta["title"];
 
-                            return InkWell(
-                              onTap: () async {
-                                try {
-                                  await launchUrl(
-                                      Uri.parse("${datta["link"]}"));
-                                } catch (e) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                          backgroundColor:
-                                              CaydroColors().kDarkTitleBack,
-                                          content: Text(
-                                            "Website You Added is not able to open in browser please recheck it",
-                                            style: CaydroSnackBarStyle,
-                                          )));
-                                  Navigator.of(context).pop();
+                                return InkWell(
+                                  onTap: () async {
+                                    try {
+                                      await launchUrl(
+                                          Uri.parse("${datta["link"]}"));
+                                    } catch (e) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(SnackBar(
+                                              backgroundColor:
+                                                  CaydroColors().kDarkTitleBack,
+                                              content: Text(
+                                                "Website You Added is not able to open in browser please recheck it",
+                                                style: CaydroSnackBarStyle,
+                                              )));
+                                      Navigator.of(context).pop();
 
-                                  print("done");
-                                }
-                              },
-                              child: Card(
-                                shape: BeveledRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5)),
-                                color: CaydroColors().kDarkTitleBack,
-                                child: ListTile(
-                                  title: Container(
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                      "${datta["title"]}",
-                                      style: TextStyle(
-                                          fontSize: 24,
-                                          fontFamily: "mainFont",
-                                          fontStyle: FontStyle.italic),
+                                      print("done");
+                                    }
+                                  },
+                                  child: Card(
+                                    shape: BeveledRectangleBorder(
+                                        borderRadius: BorderRadius.circular(5)),
+                                    color: CaydroColors().kDarkTitleBack,
+                                    child: ListTile(
+                                      title: Container(
+                                        alignment: Alignment.center,
+                                        child: Text(
+                                          "${datta["title"]}",
+                                          style: const TextStyle(
+                                              fontSize: 24,
+                                              fontFamily: "mainFont",
+                                              fontStyle: FontStyle.italic),
+                                        ),
+                                      ),
+                                      trailing: IconButton(
+                                        icon: const Icon(
+                                            FontAwesomeIcons.deleteLeft),
+                                        onPressed: () {
+                                          setState(() {
+                                            deleteOne(datta.id);
+                                          });
+                                        },
+                                      ),
                                     ),
                                   ),
-                                  trailing: IconButton(
-                                    icon: Icon(FontAwesomeIcons.deleteLeft),
-                                    onPressed: () {
-                                      setState(() {
-                                        deleteOne(datta.id);
-                                      });
-                                    },
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).animate().fadeIn(duration: Duration(seconds: 2)),
+                                );
+                              })
+                          .animate()
+                          .fadeIn(duration: const Duration(seconds: 2)),
                     );
                   }
                 },
@@ -184,9 +184,9 @@ class _PluginsTwoState extends State<PluginsTwo> {
                         );
                       }));
                     },
-                    icon: Icon(FontAwesomeIcons.add))
+                    icon: const Icon(FontAwesomeIcons.add))
               ],
-              actionsPadding: EdgeInsets.all(30),
+              actionsPadding: const EdgeInsets.all(30),
             ),
           );
         });

@@ -38,11 +38,10 @@ dependencies:
   google_fonts: ^4.0.3
   chewie: ^1.4.0
   flutter_animate: ^4.1.1+1
-  avatar_glow:
+  firebase_core: ^2.14.0
+  
   font_awesome_flutter: ^10.4.0
-  cloud_firestore: ^4.5.3
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
+  rive_common: ^0.0.10
   animated_text_kit: ^4.2.2
   awesome_dialog: ^3.0.2
   flutter_bloc: ^8.1.2
@@ -50,8 +49,7 @@ dependencies:
   intl: ^0.18.1
   flutter_state_builder: ^1.0.2
   bloc: ^8.1.1
-  flutter_code_editor: ^0.2.18
-  cloud_firestore_odm: ^1.0.0-dev.56
+  flutter_code_editor: ^0.3.0
   
   firedart:
   firebase_auth: ^4.2.2
@@ -62,10 +60,12 @@ dependencies:
   url_launcher: ^6.1.11
   hover_animation: ^0.0.1
   window_manager: ^0.3.4
+  
+  
 
 dev_dependencies:
-  hive_generator: ^2.0.0
-  build_runner: ^2.3.3
+  
+
   flutter_test:
     sdk: flutter
 
@@ -92,7 +92,10 @@ flutter:
     - assets/images/custom.png
     - assets/images/remember.png
     - assets/images/backk.jpg
+    - assets/images/api2.png
     - assets/gifs/realWaiting.gif
+    - assets/gifs/aiWaiting.gif
+    - assets/gifs/blackAiWaiting.gif
     - assets/images/icon.jpg
     - assets/images/brain.png
     - assets/images/openai-avatar.png
@@ -115,17 +118,22 @@ flutter:
     - family: titleStyle
       fonts:
         - asset: assets/fonts/title.ttf
+ 
     #       - asset: fonts/Schyler-Italic.ttf
     #         style: italic
     - family: normalText
       fonts:
         - asset: assets/fonts/normal.ttf
+    - family: titleStyle2
+      fonts:
+        - asset: assets/fonts/BreeSerif.ttf
 
     - family: mainFont
       fonts:
         - asset: assets/Fonts/MainFont.ttf
   #       - asset: fonts/TrajanPro_Bold.ttf
   #         weight: 700
+  
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

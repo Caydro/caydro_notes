@@ -1,4 +1,3 @@
-import 'package:notes/UserAuthentication/getUser.dart';
 
 class PluginsModel {
   String? title;

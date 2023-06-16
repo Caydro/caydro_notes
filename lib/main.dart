@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:notes/Consts/Names.dart';
+import 'package:notes/Views/Api_Pages/Api_Page.dart';
 import 'package:notes/Views/Choose.dart';
 import 'package:notes/Views/Custom_Widgets_Page.dart';
 import 'package:notes/Views/Home_Page.dart';
@@ -19,20 +20,24 @@ void main() async {
   TokenStore token = VolatileStore();
   WidgetsFlutterBinding.ensureInitialized();
   CaydroWindowsManager().toolBarController();
-  Firestore.initialize("newdesktopapp");
-  FirebaseAuth.initialize("AIzaSyCwdnhIXD7f7HIx6GjHbMUABi-F2cbfB40", token);
+  Firestore.initialize("testingassistantfinalnoteproj");
+  FirebaseAuth.initialize("AIzaSyD3DVSh7IsXoN-ShSBTdV1t33o_cUHnqAw", token);
 
   await Firebase.initializeApp(
       options: FirebaseOptions(
-          apiKey: "AIzaSyCwdnhIXD7f7HIx6GjHbMUABi-F2cbfB40",
-          appId: "1:70227098422:web:1993ceb2f1b22a612c9197",
-          messagingSenderId: "70227098422",
-          projectId: "newdesktopapp"));
+          apiKey: "AIzaSyD3DVSh7IsXoN-ShSBTdV1t33o_cUHnqAw",
+          authDomain: "testingassistantfinalnoteproj.firebaseapp.com",
+          projectId: "testingassistantfinalnoteproj",
+          storageBucket: "testingassistantfinalnoteproj.appspot.com",
+          messagingSenderId: "390025914532",
+          appId: "1:390025914532:web:6c8f12f1df5c7dedb39e31"));
   //last update
   runApp(MaterialCall());
 }
 
 class MaterialCall extends StatefulWidget {
+  const MaterialCall({super.key});
+
   @override
   State<MaterialCall> createState() => _MaterialCallState();
 }
@@ -40,15 +45,20 @@ class MaterialCall extends StatefulWidget {
 class _MaterialCallState extends State<MaterialCall> {
   @override
   bool caydroCheckk = false;
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       routes: {
-        "$homePage1": (context) => HomeChoose(),
+        homePage1: (context) => HomeChoose(),
         homeCustomWidgets: (context) => PageCustomWidgets(),
+        homeSign: (context) => HomePage(setState: () {
+              setState(() {});
+            }),
+        homeApis: (context) => ApiPageCaydro(),
       },
       theme: !themeHere ? ThemeData.dark() : ThemeData.light(),
-      title: "CaydroasdsadsadPlugins",
+      title: "CaydroAssistant",
       home: HomePage(
         setState: () {
           setState(() {});
@@ -57,3 +67,11 @@ class _MaterialCallState extends State<MaterialCall> {
     );
   }
 }
+//Developed By Khaled Mohamed Mohamed Elsaghir 
+
+
+// Tt Was A good training
+
+// Now You need StateManagement
+
+// Thanks 

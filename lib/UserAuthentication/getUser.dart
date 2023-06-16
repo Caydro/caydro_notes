@@ -1,8 +1,12 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:firedart/auth/user_gateway.dart';
-import 'package:flutter/material.dart';
-
 import 'package:firedart/firedart.dart';
+import 'package:flutter/material.dart';
+import 'package:notes/Consts/Colors.dart';
+import 'package:notes/Consts/Names.dart';
+import 'package:notes/Consts/TextFont.dart';
+import 'package:notes/Consts/firebase_collections.dart';
+
+import '../Chat/Consts/Styles.dart';
 
 class UserData {
   var fireAuth = FirebaseAuth.instance;
@@ -17,7 +21,7 @@ class UserData {
 
   Future getId() async {
     var currentUser = await fireAuth.getUser();
-    print(currentUser.id);
+
     return currentUser.id;
   }
 
@@ -27,12 +31,31 @@ class UserData {
 
   Future signInUser(String email, String password) async {
     await fireAuth.signIn(email, password);
-
-    print("Signed in successfully");
   }
 
-  signOutUser() {
+  Future updateDataCustomWidget(
+    String userID,
+  ) async {
+    var hola = await fireStore
+        .collection(customWidgetsData)
+        .where("id", isEqualTo: "${userID}")
+        .get();
+    for (var i in hola) {
+      print(i.id);
+    }
+  }
+
+  signOutUser(BuildContext contxt) {
     fireAuth.signOut();
-    print("Signed Out");
+    AwesomeDialog(
+      context: contxt,
+      animType: AnimType.topSlide,
+      dialogType: DialogType.success,
+      title: 'Sucessfully signed out',
+      titleTextStyle: themeHere ? textCustom : CaydroSnackBarStyle,
+      btnOkColor: CaydroColors().kDarkTitleBack,
+      btnOkText: "Okay",
+      btnOkOnPress: () {},
+    ).show();
   }
 }

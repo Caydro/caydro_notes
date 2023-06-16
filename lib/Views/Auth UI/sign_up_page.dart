@@ -33,7 +33,7 @@ class _SignUpPageState extends State<SignUpPage> {
         title: Text("Sign Up easily", style: titleStyle),
         centerTitle: true,
       ),
-      body: Container(
+      body: SizedBox(
         width: wid,
         height: hei,
         child: Row(
@@ -55,7 +55,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       child: Lottie.network(
                           "https://assets10.lottiefiles.com/packages/lf20_TwMAB48r0t.json"),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 30,
                     ),
                     Expanded(
@@ -67,7 +67,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         padding: 20,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 50,
                     ),
                     Expanded(
@@ -79,7 +79,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         padding: 20,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 50,
                     ),
                     Expanded(
@@ -94,18 +94,17 @@ class _SignUpPageState extends State<SignUpPage> {
                     SizedBox(
                       height: 50,
                       child: Row(children: [
-                        Text("Already Have An Account",
-                            style: CaydroSnackBarStyle),
+                        Text("Already Have An Account", style: Ziadtest),
                         TextButton(
                           child: Text("Login",
                               style: TextStyle(
-                                color: CaydroColors().kDarkTitleBack,
+                                color: Colors.white,
                                 fontSize: 22,
                               )),
                           onPressed: () {
                             Navigator.of(context).pushReplacement(
                               MaterialPageRoute(
-                                builder: (context) => SignInPage(),
+                                builder: (context) => const SignInPage(),
                               ),
                             );
                           },
@@ -114,13 +113,13 @@ class _SignUpPageState extends State<SignUpPage> {
                     ),
                     Expanded(
                       flex: 1,
-                      child: Container(
+                      child: SizedBox(
                         width: 400,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: CaydroColors().kDarkTitleBack,
                             shape: LinearBorder.top(
-                                side: BorderSide(color: Colors.white)),
+                                side: const BorderSide(color: Colors.white)),
                           ),
                           child: Text("Sign Up", style: titleStyle),
                           onPressed: () async {
@@ -149,17 +148,17 @@ class _SignUpPageState extends State<SignUpPage> {
                                     builder: (context) => const SignInPage(),
                                   ));
                                 },
-                              )..show();
+                              ).show();
                             } catch (e) {
                               AwesomeDialog(
                                 context: context,
                                 dialogType: DialogType.error,
                                 animType: AnimType.rightSlide,
                                 title: 'Error',
-                                desc: ': ${e}',
+                                desc: ': $e',
                                 btnOkOnPress: () {},
                                 btnOkColor: CaydroColors().kDarkTitleBack,
-                              )..show();
+                              ).show();
                             }
 
                             //backk :)
@@ -167,7 +166,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 50,
                     ),
                   ],

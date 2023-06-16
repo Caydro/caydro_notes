@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:notes/Chat/Consts/Colors.dart';
 import 'package:notes/Consts/Colors.dart';
 
 class CustomTextField extends StatefulWidget {
   CustomTextField(
-      {this.label, this.hintText, this.controller, this.onSubmitted});
+      {super.key, this.label, this.hintText, this.controller, this.onSubmitted});
   String? label;
   String? hintText;
   TextEditingController? controller;
@@ -46,16 +45,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
             letterSpacing: 3,
             fontFamily: "mainFont",
             fontStyle: FontStyle.italic),
-        contentPadding: EdgeInsets.symmetric(vertical: 13, horizontal: 20),
+        contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 20),
         enabledBorder: OutlineInputBorder(
           borderSide:
               BorderSide(color: CaydroColors().kDarkTitleBack, width: 2),
-          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
         ),
         focusedBorder: UnderlineInputBorder(
           borderSide:
               BorderSide(color: CaydroColors().kDarkTitleBack, width: 2),
-          borderRadius: BorderRadius.all(Radius.circular(20)),
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
         ),
       ),
     );

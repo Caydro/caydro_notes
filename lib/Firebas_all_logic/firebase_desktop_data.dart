@@ -4,7 +4,7 @@ var data = Firestore.instance;
 
 class CaydroFireBase {
   addDataWithCollection(String collection, Map<String, dynamic> hell) async {
-    var coll = data.collection("$collection");
+    var coll = data.collection(collection);
     try {
       coll.add(hell);
     } catch (e) {
@@ -14,12 +14,12 @@ class CaydroFireBase {
   }
 
   deleteOne(id, String collection) {
-    Firestore.instance.collection("${collection}").document(id).delete();
+    Firestore.instance.collection(collection).document(id).delete();
   }
 
   setDataWithCollection(
       String collection, Map<String, dynamic> hell, var docs) async {
-    var coll = data.collection("$collection").document(docs);
+    var coll = data.collection(collection).document(docs);
     try {
       coll.set(hell);
     } catch (e) {

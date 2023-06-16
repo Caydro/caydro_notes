@@ -13,7 +13,7 @@ class CaydroUrlController {
 
   Future<void> doSearch(String text) async {
     try {
-      await launchUrl(Uri.parse('https://www.google.com/search?q=${text}'));
+      await launchUrl(Uri.parse('https://www.google.com/search?q=$text'));
     } catch (e) {
       throw Exception(" Couldn't Launch: $e ");
     }

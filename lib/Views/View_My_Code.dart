@@ -14,7 +14,7 @@ class _ViewMyCodePageState extends State<ViewMyCodePage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded),
+          icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () {
             Navigator.of(context).pushReplacementNamed(homeCustomWidgets);
           },

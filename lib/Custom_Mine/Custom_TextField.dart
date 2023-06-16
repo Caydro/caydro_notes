@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:notes/Consts/Colors.dart';
 import 'package:notes/Consts/Names.dart';
 import 'package:notes/Consts/TextFont.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 
 class CaydroTextField extends StatelessWidget {
   CaydroTextField(
@@ -21,12 +20,12 @@ class CaydroTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       keyboardType: TextInputType.multiline,
-      scrollPadding: EdgeInsets.all(100),
+      scrollPadding: const EdgeInsets.all(100),
       textAlignVertical: TextAlignVertical.center,
       textAlign: TextAlign.start,
       textDirection: TextDirection.ltr,
-      cursorHeight: 30,
-      cursorWidth: 8,
+      cursorHeight: 20,
+      cursorWidth: 3,
       maxLines: 5,
       cursorColor: !themeHere
           ? CaydroColors().kDarkTitleBack

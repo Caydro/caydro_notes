@@ -1,11 +1,7 @@
-import 'package:clipboard/clipboard.dart';
-import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:avatar_glow/avatar_glow.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import 'package:notes/Chat/Consts/Colors.dart';
 import 'package:notes/Chat/Consts/Styles.dart';
@@ -16,11 +12,12 @@ import 'package:notes/Chat/Widgets/Custom_TextField_for_Chat.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:notes/Consts/Colors.dart';
+import 'package:notes/Consts/Names.dart';
 import 'package:notes/Consts/TextFont.dart';
 import '../Models/chat_model.dart';
 
 class ChatPageAI extends StatefulWidget {
-  ChatPageAI({super.key});
+  const ChatPageAI({super.key});
 
   @override
   State<ChatPageAI> createState() => _ChatPageAIState();
@@ -38,7 +35,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
   bool colorCheck = false;
   scrollMethod() {
     scrollController.animateTo(scrollController.position.maxScrollExtent + 200,
-        duration: Duration(seconds: 1), curve: Curves.easeInOut);
+        duration: const Duration(seconds: 1), curve: Curves.easeInOut);
   }
 
   @override
@@ -50,7 +47,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
         elevation: 0,
         title: Text('Caydro Limited Edition', style: textTitle),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -62,11 +59,11 @@ class _ChatPageAIState extends State<ChatPageAI> {
                   message.clear();
                 });
               },
-              icon: Icon(Icons.refresh)),
+              icon: const Icon(Icons.refresh)),
         ],
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         child: Column(children: [
           !isListening
               ? DefaultTextStyle(
@@ -86,20 +83,25 @@ class _ChatPageAIState extends State<ChatPageAI> {
                     isRepeatingAnimation: false,
                     animatedTexts: [
                       TyperAnimatedText('Chat-GPT Turbo',
-                          speed: Duration(milliseconds: 100)),
+                          speed: const Duration(milliseconds: 100)),
                     ],
                     onTap: () {
                       print("Tap Event");
                     },
                   ),
                 )
-              : CircularProgressIndicator(
-                  color: CaydroColors().kDarkTitleBack,
+              : Center(
+                  child: !themeHere
+                      ? Image.asset(
+                          "assets/gifs/blackAiWaiting.gif",
+                          width: 150,
+                        )
+                      : Image.asset("assets/gifs/aiWaiting.gif", width: 150),
                 ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
                 color: Colors.black26,
                 borderRadius: BorderRadius.circular(12),
@@ -114,7 +116,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
                   }),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 12,
           ),
           Expanded(
@@ -125,7 +127,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
                 Expanded(
                   flex: 10,
                   child: Container(
-                      margin: EdgeInsets.only(right: 60),
+                      margin: const EdgeInsets.only(right: 60),
                       child: CustomTextField(
                         controller: text,
                         hintText: "Ask Anything..",
@@ -134,7 +136,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
                           setState(() {
                             isListening = true;
                             scrollMethod();
-                            print('${isListening}');
+                            print('$isListening');
                           });
                           LogicImportantMethods(context);
                           scrollMethod();
@@ -145,10 +147,10 @@ class _ChatPageAIState extends State<ChatPageAI> {
                   flex: 0,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      shape: StadiumBorder(),
+                      shape: const StadiumBorder(),
                       backgroundColor: CaydroColors().kDarkTitleBack,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 50, vertical: 20),
                     ),
                     onPressed: () async {
                       setState(() {
@@ -158,7 +160,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
 
                       await LogicImportantMethods(context);
                     },
-                    child: Icon(
+                    child: const Icon(
                       Icons.done_all,
                       color: Colors.white,
                       size: 40,
@@ -168,7 +170,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
               ],
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 4,
           ),
         ]),
@@ -197,7 +199,7 @@ class _ChatPageAIState extends State<ChatPageAI> {
           text.text == "who create yo" ||
           text.text == "who are yo") {
         Future.delayed(
-            Duration(
+            const Duration(
               milliseconds: 2000,
             ), () {
           setState(() {
@@ -260,15 +262,15 @@ class _ChatPageAIState extends State<ChatPageAI> {
         animType: AnimType.topSlide,
         dialogType: DialogType.error,
         title: 'This is Ignored',
-        titleTextStyle: textCustom,
+        titleTextStyle: themeHere ? textCustom : CaydroSnackBarStyle,
         btnOkColor: Colors.red[400],
         btnOkText: "Okay",
         btnOkOnPress: () {},
-      )..show();
+      ).show();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: CaydroColors().kDarkTitleBack,
-          content: Text("Say Somthing"),
+          content: const Text("Say Somthing"),
         ),
       );
     }
@@ -285,36 +287,36 @@ class _ChatPageAIState extends State<ChatPageAI> {
                   'assets/images/icon.jpg',
                   fit: BoxFit.fill,
                 )
-              : Icon(FontAwesomeIcons.mandalorian, color: Colors.white),
+              : const Icon(FontAwesomeIcons.mandalorian, color: Colors.white),
         ),
-        SizedBox(
+        const SizedBox(
           width: 12,
         ),
         Expanded(
           child: Container(
-              padding: EdgeInsets.all(14),
-              margin: EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(14),
+              margin: const EdgeInsets.only(bottom: 8),
               decoration: BoxDecoration(
                 color: type == ChatMessageType.bot
                     ? CaydroColors().kDarkTitleBack
                     : Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
               ),
               child: ListTile(
                 trailing: IconButton(
                   hoverColor: type == ChatMessageType.bot
                       ? Colors.green
                       : CaydroColors().kDarkTitleBack,
-                  icon: Icon(FontAwesomeIcons.copy),
+                  icon: const Icon(FontAwesomeIcons.copy),
                   color: type == ChatMessageType.bot
                       ? Colors.white
                       : CaydroColors().kDarkTitleBack,
                   onPressed: () {
                     scrollMethod();
-                    Clipboard.setData(new ClipboardData(text: chattext));
+                    Clipboard.setData(ClipboardData(text: chattext));
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          duration: Duration(milliseconds: 400),
+                          duration: const Duration(milliseconds: 400),
                           content: Text(
                             "Copied",
                             style: titleStyle,
@@ -325,18 +327,18 @@ class _ChatPageAIState extends State<ChatPageAI> {
                   },
                 ),
                 title: DefaultTextStyle(
+                  style: TextStyle(
+                    color: type == ChatMessageType.bot ? Colors.white : bgColor,
+                    fontSize: 23,
+                    fontFamily: "mainFont",
+                  ),
                   child: AnimatedTextKit(
                     isRepeatingAnimation: false,
                     totalRepeatCount: 0,
                     animatedTexts: [
                       TyperAnimatedText(chattext,
-                          speed: Duration(microseconds: 1111)),
+                          speed: const Duration(milliseconds: 50)),
                     ],
-                  ),
-                  style: TextStyle(
-                    color: type == ChatMessageType.bot ? Colors.white : bgColor,
-                    fontSize: 23,
-                    fontFamily: "mainFont",
                   ),
                 ),
               )),

@@ -2,11 +2,15 @@ import "package:awesome_dialog/awesome_dialog.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:lottie/lottie.dart";
+import "package:notes/Chat/Consts/Styles.dart";
 import "package:notes/Consts/Colors.dart";
+import "package:notes/Consts/Names.dart";
 import "package:notes/Consts/TextFont.dart";
 import "package:notes/Custom_Mine/Custom_Auth_TextField.dart";
 import "package:notes/UserAuthentication/getUser.dart";
 import "package:notes/Views/Auth%20UI/sign_up_page.dart";
+import "package:notes/Views/Choose.dart";
+import "package:notes/Views/Custom_Widgets_Page.dart";
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -37,12 +41,12 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                 centerTitle: true,
                 leading: IconButton(
-                  icon: Icon(FontAwesomeIcons.backwardStep),
+                  icon: const Icon(FontAwesomeIcons.backwardStep),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
                 )),
-            body: Container(
+            body: SizedBox(
               width: screenWidth,
               height: screenHeight,
               child: Row(
@@ -52,7 +56,7 @@ class _SignInPageState extends State<SignInPage> {
                     child: Lottie.network(
                         "https://assets5.lottiefiles.com/packages/lf20_jfXcHs2ED8.json"),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 20,
                   ),
                   Expanded(
@@ -65,8 +69,8 @@ class _SignInPageState extends State<SignInPage> {
                               "https://assets5.lottiefiles.com/temp/lf20_kul3rQ.json",
                               width: 200),
                           Padding(
-                            padding: EdgeInsets.all(40),
-                            child: Container(
+                            padding: const EdgeInsets.all(40),
+                            child: SizedBox(
                               width: 600,
                               child: CustomAuthTextField(
                                 obtscure: false,
@@ -79,7 +83,7 @@ class _SignInPageState extends State<SignInPage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Container(
+                              SizedBox(
                                 width: 500,
                                 child: CustomAuthTextField(
                                     obtscure: obtscure,
@@ -108,7 +112,7 @@ class _SignInPageState extends State<SignInPage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text("New User? Try it Out "),
+                              const Text("New User? Try it Out "),
                               TextButton(
                                   style: TextButton.styleFrom(
                                       textStyle: TextStyle(
@@ -118,38 +122,50 @@ class _SignInPageState extends State<SignInPage> {
                                     Navigator.of(context).push(
                                         MaterialPageRoute(
                                             builder: (context) =>
-                                                SignUpPage()));
+                                                const SignUpPage()));
                                     setState(() {});
                                     //Last Thing You made the the SignUp Link between pages // signIn auth is done
                                   },
-                                  child: Text("Sign Up")),
+                                  child: const Text("Sign Up")),
                             ],
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 30,
                           ),
-                          Container(
+                          SizedBox(
                             width: 350,
                             height: 40,
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: CaydroColors().kDarkTitleBack,
-                                shape: StadiumBorder(),
+                                shape: const StadiumBorder(),
                               ),
-                              child: Text("Sign In"),
+                              child: const Text("Sign In"),
                               onPressed: () async {
                                 print(email.text);
 
                                 try {
                                   await UserData()
                                       .signInUser(email.text, password.text);
-                                  Navigator.of(context).pop();
-                                  SnackBar(
-                                    backgroundColor:
-                                        CaydroColors().kDarkTitleBack,
-                                    content: Text("Hello ${email.text}",
-                                        style: CaydroSnackBarStyle),
-                                  );
+
+                                  AwesomeDialog(
+                                    context: context,
+                                    animType: AnimType.topSlide,
+                                    dialogType: DialogType.success,
+                                    title: 'Sucessfully Logged in',
+                                    titleTextStyle: themeHere
+                                        ? textCustom
+                                        : CaydroSnackBarStyle,
+                                    btnOkColor: CaydroColors().kDarkTitleBack,
+                                    btnOkText: "Okay",
+                                    btnOkOnPress: () {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (context) => HomeChoose(),
+                                        ),
+                                      );
+                                    },
+                                  ).show();
 
                                   setState(() {});
                                 } catch (e) {
@@ -157,7 +173,7 @@ class _SignInPageState extends State<SignInPage> {
                                     SnackBar(
                                       backgroundColor:
                                           CaydroColors().kDarkTitleBack,
-                                      content: Text("${e.toString()}",
+                                      content: Text(e.toString(),
                                           style: CaydroSnackBarStyle),
                                     ),
                                   );
@@ -165,7 +181,7 @@ class _SignInPageState extends State<SignInPage> {
                               },
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 30,
                           )
                         ],

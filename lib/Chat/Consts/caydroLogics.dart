@@ -1,5 +1,5 @@
 String caydro =
-    "Hello I am Caydro, I am Khaled Mohamed\'s Assistant, an API developed to Help you in coding and knowledge about Programming, And You can Ask Me anything else not only about programming, nice to meet you";
+    "Hello I am Caydro, I am Khaled Mohamed's Assistant, an API developed to Help you in coding and knowledge about Programming, And You can Ask Me anything else not only about programming, nice to meet you";
 String caydro2 =
     "Caydro is a Nickname for a simple Programmer who created Me, I think that he hopes to help people to know more about our Unnoticed rapid progress , nvm He's A Failure right now but  one day He's gonna do somthing! ";
 
