@@ -28,7 +28,7 @@ class _HomeChooseState extends State<HomeChoose> {
   @override
   Widget build(BuildContext context) {
     double allWidth = MediaQuery.of(context).size.width;
-    allWidthApp = allWidth;
+
     double allHeight = MediaQuery.of(context).size.height;
     TextEditingController searchInput = TextEditingController();
 

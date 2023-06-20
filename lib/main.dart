@@ -18,7 +18,6 @@ import 'package:notes/windows_manager_package.dart';
 import 'Consts/routes.dart';
 
 late SharedPreferences sharedPreferences;
-late double allWidthApp;
 void main() async {
 // DART FIRE IS WORKING WOOOOH//////////////////////
   sharedPreferences = await SharedPreferences.getInstance();
