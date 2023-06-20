@@ -16,10 +16,13 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
+    double allWidth = MediaQuery.of(context).size.width;
+    print(allWidth);
     return Scaffold(
       body: Stack(
         children: [
           Container(
+            width: allWidth,
             decoration: const BoxDecoration(
                 image: DecorationImage(
                     fit: BoxFit.cover,
@@ -65,7 +68,7 @@ class _HomePageState extends State<HomePage> {
           ),
           Center(
             child: Container(
-              margin: const EdgeInsets.only(left: 360, top: 100),
+              margin: EdgeInsets.only(left: 360, top: 100),
               child: const CaydroCustomContainer(),
             ),
           ),

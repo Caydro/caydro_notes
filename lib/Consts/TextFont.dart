@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:notes/Consts/Colors.dart';
 import 'package:notes/Consts/Names.dart';
+import 'package:notes/main.dart';
 
 TextStyle chooseFonts = const TextStyle(
   fontSize: 22,
@@ -15,7 +16,7 @@ TextStyle chooseFonts2 = const TextStyle(
   fontWeight: FontWeight.bold,
 );
 TextStyle titleStyle = const TextStyle(
-    fontSize: 30,
+    fontSize: 20,
     fontFamily: "titleStyle2",
     color: Color.fromARGB(255, 255, 247, 247),
     fontWeight: FontWeight.bold,
@@ -63,6 +64,12 @@ TextStyle CaydroSnackBarStyle = TextStyle(
   color: !themeHere ? Colors.white : CaydroColors().klightTitleBack,
   fontWeight: FontWeight.w100,
 );
+TextStyle caydroTextField = TextStyle(
+  fontFamily: "normalText",
+  fontSize: 20,
+  color: CaydroColors().klightTitleBack,
+  fontWeight: FontWeight.w100,
+);
 TextStyle CaydroStyleTextFieldLast = TextStyle(
   fontSize: 40,
   fontFamily: "normalText",
@@ -70,7 +77,7 @@ TextStyle CaydroStyleTextFieldLast = TextStyle(
   fontWeight: FontWeight.bold,
 );
 TextStyle Ziadtest = TextStyle(
-  fontSize: 25,
+  fontSize: 16,
   fontFamily: "normalText",
   color: CaydroColors().kDarkTitleBack,
   fontWeight: FontWeight.bold,

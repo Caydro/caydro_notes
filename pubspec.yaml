@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  shared_preferences: ^2.0.6
   flutter:
     sdk: flutter
 
@@ -38,8 +39,6 @@ dependencies:
   google_fonts: ^4.0.3
   chewie: ^1.4.0
   flutter_animate: ^4.1.1+1
-  firebase_core: ^2.14.0
-  
   font_awesome_flutter: ^10.4.0
   rive_common: ^0.0.10
   animated_text_kit: ^4.2.2
@@ -50,7 +49,6 @@ dependencies:
   flutter_state_builder: ^1.0.2
   bloc: ^8.1.1
   flutter_code_editor: ^0.3.0
-  
   firedart:
   firebase_auth: ^4.2.2
   json_annotation: ^4.8.0
@@ -60,6 +58,7 @@ dependencies:
   url_launcher: ^6.1.11
   hover_animation: ^0.0.1
   window_manager: ^0.3.4
+  
   
   
 
@@ -101,6 +100,7 @@ flutter:
     - assets/images/openai-avatar.png
     - assets/images/flutterlogo.png
     - assets/gifs/test.gif
+    -  assets/gifs/try.gif
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -10,9 +10,11 @@ import 'package:notes/Consts/routes.dart';
 import 'package:notes/UserAuthentication/getUser.dart';
 import 'package:notes/Views/Auth%20UI/sign_In_Page.dart';
 import 'package:notes/Views/Home_Page.dart';
+import 'package:notes/Views/MobileViewChoose.dart';
 import 'package:notes/Views/Plugins.dart';
 
 import "package:notes/Consts/Names.dart";
+import 'package:notes/main.dart';
 import 'package:notes/url_controller/url_control.dart';
 
 class HomeChoose extends StatefulWidget {
@@ -26,6 +28,7 @@ class _HomeChooseState extends State<HomeChoose> {
   @override
   Widget build(BuildContext context) {
     double allWidth = MediaQuery.of(context).size.width;
+    allWidthApp = allWidth;
     double allHeight = MediaQuery.of(context).size.height;
     TextEditingController searchInput = TextEditingController();
 
@@ -94,7 +97,6 @@ class _HomeChooseState extends State<HomeChoose> {
                       width: allWidth,
                       height: allHeight,
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
                             flex: 1,
@@ -131,7 +133,9 @@ class _HomeChooseState extends State<HomeChoose> {
                                         contentPadding:
                                             const EdgeInsets.symmetric(
                                                 horizontal: 30, vertical: 60),
-                                        labelStyle: CaydroTextFieldStyle,
+                                        labelStyle: allWidth <= 427
+                                            ? caydroTextField
+                                            : CaydroTextFieldStyle,
                                         label: const Text("Google Search"),
                                         focusedBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
@@ -158,11 +162,13 @@ class _HomeChooseState extends State<HomeChoose> {
                                     //Search FIELDS
                                   ),
                                 ),
-                                Expanded(
-                                  flex: 1,
-                                  child: Lottie.network(
-                                      "https://assets5.lottiefiles.com/private_files/lf30_SEyHT8.json"),
-                                ),
+                                allWidth <= 440
+                                    ? Container()
+                                    : Expanded(
+                                        flex: 1,
+                                        child: Lottie.network(
+                                            "https://assets5.lottiefiles.com/private_files/lf30_SEyHT8.json"),
+                                      ),
                               ],
                             )
                                 .animate()
@@ -173,268 +179,289 @@ class _HomeChooseState extends State<HomeChoose> {
                           ),
                           Expanded(
                             flex: 2,
-                            child: Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(30),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Expanded(
-                                      flex: 3,
-                                      child: InkWell(
-                                        onTap: () {
-                                          Navigator.of(context).push(
-                                            MaterialPageRoute(
-                                              builder: (context) {
-                                                return const PluginsPage();
-                                              },
-                                            ),
-                                          );
-                                        },
-                                        child: Card(
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(20))),
-                                          elevation: 20,
-                                          child: Column(
-                                            children: [
-                                              const SizedBox(
-                                                height: 10,
-                                              ),
-                                              Container(
-                                                child: AnimatedTextKit(
-                                                  repeatForever: true,
-                                                  animatedTexts: [
-                                                    ColorizeAnimatedText(
-                                                        "Plugins",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        speed: const Duration(
-                                                            seconds: 2),
-                                                        textStyle:
-                                                            const TextStyle(
-                                                                fontSize: 30,
-                                                                fontFamily:
-                                                                    "mainFont"),
-                                                        colors: CaydroColors()
-                                                            .colorizeColors)
-                                                  ],
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: allWidth > 650
+                                  ? Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Flexible(
+                                          flex: 3,
+                                          child: InkWell(
+                                            onTap: () {
+                                              Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                  builder: (context) {
+                                                    return PluginsPage();
+                                                  },
                                                 ),
+                                              );
+                                            },
+                                            child: Card(
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  20))),
+                                              elevation: 20,
+                                              child: Column(
+                                                children: [
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Container(
+                                                    child: AnimatedTextKit(
+                                                      repeatForever: true,
+                                                      animatedTexts: [
+                                                        ColorizeAnimatedText(
+                                                            "Plugins",
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            speed:
+                                                                const Duration(
+                                                                    seconds: 2),
+                                                            textStyle:
+                                                                const TextStyle(
+                                                                    fontSize:
+                                                                        30,
+                                                                    fontFamily:
+                                                                        "mainFont"),
+                                                            colors: CaydroColors()
+                                                                .colorizeColors)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const Divider(
+                                                    height: 30,
+                                                  ),
+                                                  Expanded(
+                                                      flex: 1,
+                                                      child: Image.asset(
+                                                        "assets/images/coding.png",
+                                                        fit: BoxFit.contain,
+                                                      )),
+                                                ],
                                               ),
-                                              const Divider(
-                                                height: 30,
-                                              ),
-                                              Expanded(
-                                                  flex: 1,
-                                                  child: Image.asset(
-                                                    "assets/images/coding.png",
+                                            ),
+                                          ),
+                                        )
+                                            .animate()
+                                            .fadeIn(
+                                                duration:
+                                                    const Duration(seconds: 2))
+                                            .slide(
+                                                curve: Curves.bounceOut,
+                                                duration:
+                                                    const Duration(seconds: 2)),
+                                        const SizedBox(
+                                          width: 50,
+                                        ),
+                                        Flexible(
+                                          flex: 3,
+                                          child: InkWell(
+                                            onHover: (call) {},
+                                            onTap: () {
+                                              Navigator.of(context)
+                                                  .pushNamed(homeCustomWidgets);
+                                            },
+                                            child: Card(
+                                              elevation: 20,
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  20))),
+                                              child: Column(
+                                                children: [
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Container(
+                                                    child: AnimatedTextKit(
+                                                      repeatForever: true,
+                                                      animatedTexts: [
+                                                        ColorizeAnimatedText(
+                                                            "Snippest Of Code",
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            speed:
+                                                                const Duration(
+                                                                    seconds: 2),
+                                                            textStyle:
+                                                                const TextStyle(
+                                                                    fontSize:
+                                                                        30,
+                                                                    fontFamily:
+                                                                        "mainFont"),
+                                                            colors: CaydroColors()
+                                                                .colorizeColors)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const Divider(
+                                                    height: 30,
+                                                  ),
+                                                  Expanded(
+                                                      child: Image.asset(
+                                                    "assets/images/custom.png",
                                                     fit: BoxFit.contain,
                                                   )),
-                                            ],
+                                                ],
+                                              ),
+                                            ),
                                           ),
+                                        )
+                                            .animate()
+                                            .fadeIn(
+                                                duration:
+                                                    const Duration(seconds: 2))
+                                            .slide(
+                                                curve: Curves.bounceOut,
+                                                duration:
+                                                    const Duration(seconds: 2)),
+                                        const SizedBox(
+                                          width: 50,
                                         ),
-                                      ),
-                                    )
-                                        .animate()
-                                        .fadeIn(
-                                            duration:
-                                                const Duration(seconds: 2))
-                                        .slide(
-                                            curve: Curves.bounceOut,
-                                            duration:
-                                                const Duration(seconds: 2)),
-                                    const SizedBox(
-                                      width: 50,
-                                    ),
-                                    Expanded(
-                                      flex: 3,
-                                      child: InkWell(
-                                        onHover: (call) {},
-                                        onTap: () {
-                                          Navigator.of(context)
-                                              .pushNamed(homeCustomWidgets);
-                                        },
-                                        child: Card(
-                                          elevation: 20,
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(20))),
-                                          child: Column(
-                                            children: [
-                                              const SizedBox(
-                                                height: 10,
+                                        Flexible(
+                                          flex: 3,
+                                          child: InkWell(
+                                            onHover: (call) {},
+                                            onTap: () {
+                                              Navigator.of(context)
+                                                  .pushNamed(homeApis);
+                                            },
+                                            child: Card(
+                                              elevation: 20,
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  20))),
+                                              child: Column(
+                                                children: [
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Container(
+                                                    child: AnimatedTextKit(
+                                                      repeatForever: true,
+                                                      animatedTexts: [
+                                                        ColorizeAnimatedText(
+                                                            "Apis & Logic",
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            speed:
+                                                                const Duration(
+                                                                    seconds: 2),
+                                                            textStyle:
+                                                                const TextStyle(
+                                                                    fontSize:
+                                                                        30,
+                                                                    fontFamily:
+                                                                        "mainFont"),
+                                                            colors: CaydroColors()
+                                                                .colorizeColors)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const Divider(
+                                                    height: 30,
+                                                  ),
+                                                  Expanded(
+                                                      child: Image.asset(
+                                                    "assets/images/api2.png",
+                                                    fit: BoxFit.contain,
+                                                  )),
+                                                ],
                                               ),
-                                              Container(
-                                                child: AnimatedTextKit(
-                                                  repeatForever: true,
-                                                  animatedTexts: [
-                                                    ColorizeAnimatedText(
-                                                        "Snippest Of Code",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        speed: const Duration(
-                                                            seconds: 2),
-                                                        textStyle:
-                                                            const TextStyle(
-                                                                fontSize: 30,
-                                                                fontFamily:
-                                                                    "mainFont"),
-                                                        colors: CaydroColors()
-                                                            .colorizeColors)
-                                                  ],
-                                                ),
-                                              ),
-                                              const Divider(
-                                                height: 30,
-                                              ),
-                                              Expanded(
-                                                  child: Image.asset(
-                                                "assets/images/custom.png",
-                                                fit: BoxFit.contain,
-                                              )),
-                                            ],
+                                            ),
                                           ),
+                                        )
+                                            .animate()
+                                            .fadeIn(
+                                                duration:
+                                                    const Duration(seconds: 2))
+                                            .slide(
+                                                curve: Curves.bounceOut,
+                                                duration:
+                                                    const Duration(seconds: 2)),
+                                        SizedBox(
+                                          width: 50,
                                         ),
-                                      ),
-                                    )
-                                        .animate()
-                                        .fadeIn(
-                                            duration:
-                                                const Duration(seconds: 2))
-                                        .slide(
-                                            curve: Curves.bounceOut,
-                                            duration:
-                                                const Duration(seconds: 2)),
-                                    const SizedBox(
-                                      width: 50,
-                                    ),
-                                    Expanded(
-                                      flex: 3,
-                                      child: InkWell(
-                                        onHover: (call) {},
-                                        onTap: () {
-                                          Navigator.of(context)
-                                              .pushNamed(homeApis);
-                                        },
-                                        child: Card(
-                                          elevation: 20,
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(20))),
-                                          child: Column(
-                                            children: [
-                                              const SizedBox(
-                                                height: 10,
+                                        Flexible(
+                                          flex: 3,
+                                          child: InkWell(
+                                            onTap: () {
+                                              Navigator.of(context).push(
+                                                  MaterialPageRoute(
+                                                      builder: (context) {
+                                                return const ChatPageAI();
+                                              }));
+                                            },
+                                            child: Card(
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  20))),
+                                              elevation: 20,
+                                              child: Column(
+                                                children: [
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Container(
+                                                    child: AnimatedTextKit(
+                                                      repeatForever: true,
+                                                      animatedTexts: [
+                                                        ColorizeAnimatedText(
+                                                            "Chat-GPT",
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            speed:
+                                                                const Duration(
+                                                                    seconds: 2),
+                                                            textStyle:
+                                                                const TextStyle(
+                                                                    fontSize:
+                                                                        30,
+                                                                    fontFamily:
+                                                                        "mainFont"),
+                                                            colors: CaydroColors()
+                                                                .colorizeColors)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const Divider(
+                                                    height: 30,
+                                                  ),
+                                                  Expanded(
+                                                    child: Image.asset(
+                                                      "assets/images/brain.png",
+                                                      fit: BoxFit.contain,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                              Container(
-                                                child: AnimatedTextKit(
-                                                  repeatForever: true,
-                                                  animatedTexts: [
-                                                    ColorizeAnimatedText(
-                                                        "Apis & Logic",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        speed: const Duration(
-                                                            seconds: 2),
-                                                        textStyle:
-                                                            const TextStyle(
-                                                                fontSize: 30,
-                                                                fontFamily:
-                                                                    "mainFont"),
-                                                        colors: CaydroColors()
-                                                            .colorizeColors)
-                                                  ],
-                                                ),
-                                              ),
-                                              const Divider(
-                                                height: 30,
-                                              ),
-                                              Expanded(
-                                                  child: Image.asset(
-                                                "assets/images/api2.png",
-                                                fit: BoxFit.contain,
-                                              )),
-                                            ],
+                                            ),
                                           ),
-                                        ),
-                                      ),
+                                        )
+                                            .animate()
+                                            .fadeIn(
+                                                duration:
+                                                    const Duration(seconds: 2))
+                                            .slide(
+                                                curve: Curves.bounceOut,
+                                                duration:
+                                                    const Duration(seconds: 2)),
+                                      ],
                                     )
-                                        .animate()
-                                        .fadeIn(
-                                            duration:
-                                                const Duration(seconds: 2))
-                                        .slide(
-                                            curve: Curves.bounceOut,
-                                            duration:
-                                                const Duration(seconds: 2)),
-                                    SizedBox(
-                                      width: 50,
-                                    ),
-                                    Expanded(
-                                      flex: 3,
-                                      child: InkWell(
-                                        onTap: () {
-                                          Navigator.of(context).push(
-                                              MaterialPageRoute(
-                                                  builder: (context) {
-                                            return const ChatPageAI();
-                                          }));
-                                        },
-                                        child: Card(
-                                          shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(20))),
-                                          elevation: 20,
-                                          child: Column(
-                                            children: [
-                                              const SizedBox(
-                                                height: 10,
-                                              ),
-                                              Container(
-                                                child: AnimatedTextKit(
-                                                  repeatForever: true,
-                                                  animatedTexts: [
-                                                    ColorizeAnimatedText(
-                                                        "Chat-GPT",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        speed: const Duration(
-                                                            seconds: 2),
-                                                        textStyle:
-                                                            const TextStyle(
-                                                                fontSize: 30,
-                                                                fontFamily:
-                                                                    "mainFont"),
-                                                        colors: CaydroColors()
-                                                            .colorizeColors)
-                                                  ],
-                                                ),
-                                              ),
-                                              const Divider(
-                                                height: 30,
-                                              ),
-                                              Expanded(
-                                                child: Image.asset(
-                                                  "assets/images/brain.png",
-                                                  fit: BoxFit.contain,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                        .animate()
-                                        .fadeIn(
-                                            duration:
-                                                const Duration(seconds: 2))
-                                        .slide(
-                                            curve: Curves.bounceOut,
-                                            duration:
-                                                const Duration(seconds: 2)),
-                                  ],
-                                ),
-                              ),
+                                  : MobileViewForChoose(),
                             ),
                           ),
                         ],

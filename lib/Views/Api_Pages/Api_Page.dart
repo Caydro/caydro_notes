@@ -65,26 +65,24 @@ class _ApiPageCaydroState extends State<ApiPageCaydro> {
               width: allWidth,
               height: allheight,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    height: 20,
-                  ),
                   StreamBuilder(
                       stream: coll.asStream(),
                       builder: (context, snapshot) {
                         print(allWidth);
                         if (snapshot.hasData) {
                           return Container(
+                            padding: EdgeInsets.all(50),
                             height: MediaQuery.of(context).size.height - 100,
                             child: GridView.builder(
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: (allWidth <= 749)
-                                    ? 2
-                                    : allWidth < 400
-                                        ? 3
-                                        : allWidth < 1200
+                                crossAxisCount: (allWidth <= 587)
+                                    ? 1
+                                    : allWidth <= 917
+                                        ? 2
+                                        : allWidth <= 1400
                                             ? 3
                                             : 5,
                               ),
@@ -95,7 +93,6 @@ class _ApiPageCaydroState extends State<ApiPageCaydro> {
                               itemBuilder: (context, index) {
                                 var datta = snapshot.data![index];
                                 return Container(
-                                  alignment: Alignment.center,
                                   child: Stack(
                                     children: [
                                       ListTile(

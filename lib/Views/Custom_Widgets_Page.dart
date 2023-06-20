@@ -41,6 +41,7 @@ class _PageCustomWidgetsState extends State<PageCustomWidgets> {
 
   @override
   Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
     return StreamBuilder(
         stream: UserData().getId().asStream(),
         builder: (context, snapshotID) {
@@ -206,14 +207,16 @@ class _PageCustomWidgetsState extends State<PageCustomWidgets> {
                             },
                           ),
                         ),
-                        Expanded(
-                          flex: 1,
-                          child: WidgetNames(
-                            keepRefreshUI: () {
-                              setState(() {});
-                            },
-                          ),
-                        ),
+                        width > 500
+                            ? Expanded(
+                                flex: 1,
+                                child: WidgetNames(
+                                  keepRefreshUI: () {
+                                    setState(() {});
+                                  },
+                                ),
+                              )
+                            : Container(),
                       ],
                     ),
                   ),

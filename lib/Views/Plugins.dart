@@ -54,11 +54,9 @@ class _PluginsPageState extends State<PluginsPage> {
               title: Text("Plugins", style: titleStyle),
             ),
             body: Container(
-              padding: EdgeInsets.symmetric(horizontal: 50),
               width: allWidth,
               height: allheight,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   SizedBox(
                     height: 20,
@@ -73,7 +71,13 @@ class _PluginsPageState extends State<PluginsPage> {
                             child: GridView.builder(
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: (allWidth <= 1022) ? 2 : 5,
+                                crossAxisCount: (allWidth <= 600)
+                                    ? 1
+                                    : allWidth <= 917
+                                        ? 2
+                                        : allWidth <= 1400
+                                            ? 3
+                                            : 5,
                               ),
                               scrollDirection: Axis.vertical,
                               dragStartBehavior: DragStartBehavior.start,

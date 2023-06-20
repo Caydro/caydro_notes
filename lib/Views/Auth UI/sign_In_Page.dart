@@ -51,11 +51,13 @@ class _SignInPageState extends State<SignInPage> {
               height: screenHeight,
               child: Row(
                 children: [
-                  Expanded(
-                    flex: 2,
-                    child: Lottie.network(
-                        "https://assets5.lottiefiles.com/packages/lf20_jfXcHs2ED8.json"),
-                  ),
+                  screenWidth <= 400
+                      ? Container()
+                      : Expanded(
+                          flex: 2,
+                          child: Lottie.network(
+                              "https://assets5.lottiefiles.com/packages/lf20_jfXcHs2ED8.json"),
+                        ),
                   const SizedBox(
                     height: 20,
                   ),
@@ -84,7 +86,7 @@ class _SignInPageState extends State<SignInPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SizedBox(
-                                width: 500,
+                                width: screenWidth <= 400 ? 300 : 500,
                                 child: CustomAuthTextField(
                                     obtscure: obtscure,
                                     title: "Password",
@@ -104,7 +106,6 @@ class _SignInPageState extends State<SignInPage> {
                                       obtscure = true;
                                     }
                                   });
-                                  print(obtscure);
                                 },
                               ),
                             ],
@@ -142,8 +143,6 @@ class _SignInPageState extends State<SignInPage> {
                               ),
                               child: const Text("Sign In"),
                               onPressed: () async {
-                                print(email.text);
-
                                 try {
                                   await UserData()
                                       .signInUser(email.text, password.text);

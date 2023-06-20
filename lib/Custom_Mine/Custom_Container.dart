@@ -19,24 +19,20 @@ class _CaydroCustomContainerState extends State<CaydroCustomContainer> {
     return StreamBuilder(
         stream: UserData().getId().asStream(),
         builder: (context, snapshot) {
-          return Stack(
-            children: [
-              Container(
-                child: Builder(builder: (context) {
-                  return InkWell(
-                    child: Icon(
-                      Icons.home,
-                      color:
-                          !themeHere ? const Color(0xff181818) : Colors.white,
-                      size: 200,
-                    ),
-                    onTap: () {
-                      Navigator.pushNamed(context, "HomeOfNotes");
-                    },
-                  );
-                }),
-              ),
-            ],
+          double allWidth = MediaQuery.of(context).size.width;
+          return Container(
+            child: Builder(builder: (context) {
+              return InkWell(
+                child: Icon(
+                  Icons.home,
+                  color: !themeHere ? const Color(0xff181818) : Colors.white,
+                  size: 200,
+                ),
+                onTap: () {
+                  Navigator.pushNamed(context, "HomeOfNotes");
+                },
+              );
+            }),
           )
               .animate(
                 autoPlay: true,

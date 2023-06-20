@@ -38,11 +38,13 @@ class _SignUpPageState extends State<SignUpPage> {
         height: hei,
         child: Row(
           children: [
-            Expanded(
-              flex: 1,
-              child: Lottie.network(
-                  "https://assets4.lottiefiles.com/packages/lf20_UW8DlCRljO.json"),
-            ),
+            wid <= 400
+                ? Container()
+                : Expanded(
+                    flex: 1,
+                    child: Lottie.network(
+                        "https://assets4.lottiefiles.com/packages/lf20_UW8DlCRljO.json"),
+                  ),
             Expanded(
               flex: 1,
               child: Padding(
@@ -99,7 +101,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           child: Text("Login",
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 22,
+                                fontSize: wid <= 400 ? 16 : 22,
                               )),
                           onPressed: () {
                             Navigator.of(context).pushReplacement(

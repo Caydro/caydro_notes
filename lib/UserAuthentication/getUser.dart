@@ -5,6 +5,7 @@ import 'package:notes/Consts/Colors.dart';
 import 'package:notes/Consts/Names.dart';
 import 'package:notes/Consts/TextFont.dart';
 import 'package:notes/Consts/firebase_collections.dart';
+import 'package:notes/main.dart';
 
 import '../Chat/Consts/Styles.dart';
 
